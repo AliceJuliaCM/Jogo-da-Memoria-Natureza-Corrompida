@@ -63,7 +63,7 @@ function criarCarta(carta) {
   const frente = document.createElement("div");
   frente.classList.add("carta-frente");
   const imagemFrente = document.createElement("img");
-  imagemFrente.src = "imagens/verso.png";
+  imagemFrente.src = "imagens/Verso.png";
   imagemFrente.alt = "Verso de carta";
   frente.appendChild(imagemFrente);
   const verso = document.createElement("div");
