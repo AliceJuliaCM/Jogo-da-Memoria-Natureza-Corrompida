@@ -132,14 +132,14 @@ function criarEfeitoElemental(elemento, carta1, carta2) {
   const limiteCarta1 = carta1.getBoundingClientRect();
   const limiteCarta2 = carta2.getBoundingClientRect();
   const centroX =
-    limiteCarta1.left +
+    (limiteCarta1.left +
     limiteCarta1.width / 2 +
-    (limiteCarta2.left + limiteCarta2.width / 2) / 2 -
-    limiteTabuleiro.top;
+    limiteCarta2.left + limiteCarta2.width / 2) / 2 -
+    limiteTabuleiro.left;
   const centroY =
-    limiteCarta1.top +
+    (limiteCarta1.top +
     limiteCarta1.height / 2 +
-    (limiteCarta2.top + limiteCarta2.height / 2) / 2 -
+    limiteCarta2.top + limiteCarta2.height / 2) / 2 -
     limiteTabuleiro.top;
 
   for (let i = 0; i < configuracao.quantidade; i++) {
@@ -154,7 +154,7 @@ function criarEfeitoElemental(elemento, carta1, carta2) {
 
     const tamanho = 4 + Math.random() * 8;
     const duracao = 0.7 + Math.random() * 0.9;
-    const atraso = Math.random * 0.3;
+    const atraso = Math.random() * 0.3;
 
     particula.style.left = centroX + deslocamentoX + "px";
     particula.style.top = centroY + deslocamentoY + "px";
